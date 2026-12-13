@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Gerenciar livros | Acervo IF{% endblock %}
+{% block content %}
+<div class="section-heading">
+  <div><span class="eyebrow">ADMINISTRAÇÃO</span><h2>Gerenciar acervo</h2><p>Cadastre, edite ou remova obras do catálogo.</p></div>
+</div>
+<div class="admin-split">
+  <form class="form-card" method="post">
+    <h3>Novo livro</h3>
+    <label>Título<input name="titulo" required></label>
+    <label>Autor<input name="autor" required></label>
+    <label>Categoria<input name="categoria" required placeholder="Ex.: Literatura, Informática"></label>
+    <label>ISBN<input name="isbn"></label>
+    <label>Ano de publicação<input type="number" name="ano" min="1000" max="2100"></label>
+    <label>Quantidade de exemplares<input type="number" name="quantidade" min="1" value="1" required></label>
+    <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
+    <button class="button primary full" type="submit">Salvar livro</button>
+  </form>
+  <div class="admin-panel">
+    <h3>Livros cadastrados</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Título</th><th>Autor</th><th>Disponíveis</th><th>Ações</th></tr>
+        {% for l in livros %}
+        <tr>
+          <td>{{ l.titulo }}</td><td>{{ l.autor.nome }}</td><td>{{ l.disponiveis }}/{{ l.quantidade }}</td>
+          <td class="actions-cell">
+            <a class="button secondary" href="{{ url_for('editar_livro', livro_id=l.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('remover_livro', livro_id=l.id) }}" onsubmit="return confirm('Tem certeza de que deseja remover este livro?');">
+              <button class="button danger" type="submit">Remover</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhum livro cadastrado.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

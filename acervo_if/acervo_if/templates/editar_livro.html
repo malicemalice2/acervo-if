@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Editar livro | Acervo IF{% endblock %}
+{% block content %}
+<div class="section-heading">
+  <div><span class="eyebrow">ADMINISTRAÇÃO</span><h2>Editar livro</h2><p>Atualize as informações da obra selecionada.</p></div>
+</div>
+<form class="form-card" method="post">
+  <label>Título<input name="titulo" value="{{ livro.titulo }}" required></label>
+  <label>Autor<input name="autor" value="{{ livro.autor.nome }}" required></label>
+  <label>Categoria<input name="categoria" value="{{ livro.categoria.nome }}" required></label>
+  <label>ISBN<input name="isbn" value="{{ livro.isbn or '' }}"></label>
+  <label>Ano de publicação<input type="number" name="ano" min="1000" max="2100" value="{{ livro.ano or '' }}"></label>
+  <label>Quantidade total de exemplares<input type="number" name="quantidade" min="1" value="{{ livro.quantidade }}" required></label>
+  <label>Descrição<textarea name="descricao" rows="4">{{ livro.descricao or '' }}</textarea></label>
+  <p>Exemplares atualmente disponíveis: <strong>{{ livro.disponiveis }}</strong> de {{ livro.quantidade }}. A quantidade emprestada é preservada automaticamente.</p>
+  <button class="button primary" type="submit">Salvar alterações</button>
+  <a class="button secondary" href="{{ url_for('admin_livros') }}">Cancelar</a>
+</form>
+{% endblock %}

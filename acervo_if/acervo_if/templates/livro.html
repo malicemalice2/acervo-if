@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ livro.titulo }} | Acervo IF{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{{ url_for('index') }}">Início</a> / Detalhes do livro</div>
+<section class="detail-layout">
+  <div class="detail-cover cover-2"><span class="cover-label">ACERVO IF</span><strong>{{ livro.titulo }}</strong><small>{{ livro.autor.nome }}</small><span class="cover-seal">✳</span></div>
+  <div class="detail-copy"><span class="eyebrow">{{ livro.categoria.nome }}</span><h1>{{ livro.titulo }}</h1><p class="detail-author">Por {{ livro.autor.nome }}</p><p>{{ livro.descricao or 'Sem descrição cadastrada.' }}</p>
+    <div class="detail-facts"><div><small>ANO</small><b>{{ livro.ano or '—' }}</b></div><div><small>ISBN</small><b>{{ livro.isbn or '—' }}</b></div><div><small>EXEMPLARES DISPONÍVEIS</small><b>{{ livro.disponiveis }} de {{ livro.quantidade }}</b></div></div>
+    {% if livro.disponiveis %}<span class="status-pill available">● Disponível para consulta</span>{% else %}<span class="status-pill unavailable">● Sem exemplares disponíveis</span>{% endif %}
+    {% if not livro.disponiveis %}<form method="post" action="{{ url_for('reservar', livro_id=livro.id) }}"><button class="button primary" type="submit">Reservar este livro</button></form>{% endif %}
+  </div>
+</section>
+{% endblock %}

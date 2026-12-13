@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Acervo IF | Início{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">BIBLIOTECA • CAMPUS SENHOR DO BONFIM</span>
+    <h1>Conhecimento que<br><em>conecta</em> pessoas.</h1>
+    <p>Explore o acervo, encontre sua próxima leitura e consulte a disponibilidade dos livros da nossa biblioteca.</p>
+    <form class="searchbar" action="{{ url_for('index') }}" method="get">
+      <span>⌕</span><input name="q" value="{{ termo }}" placeholder="Pesquise por título, autor ou ISBN..." aria-label="Pesquisar livros">
+      <button type="submit">Pesquisar</button>
+    </form>
+    <div class="hero-note"><span class="dot"></span> Consulte o catálogo de qualquer lugar</div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="book-stack"><div class="book book-back">IDEIAS<br><small>QUE TRANSFORMAM</small></div><div class="book book-mid">O PODER<br>DA LEITURA</div><div class="book book-front"><span>ACERVO<br>DE SABERES</span><small>IF • BIBLIOTECA</small></div></div>
+    <div class="art-caption">UM UNIVERSO DE POSSIBILIDADES</div>
+  </div>
+</section>
+<section class="catalog-section" id="catalogo">
+  <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2>{% if termo and categoria_selecionada %}Resultados da pesquisa e categoria{% elif termo %}Resultados da pesquisa{% elif categoria_selecionada %}Livros da categoria{% else %}Nosso acervo{% endif %}</h2><p>Encontre livros para aprender, pesquisar e imaginar.</p></div><span class="result-count">{{ livros|length }} títulos</span></div>
+  <div class="filter-row">
+    <a class="filter-chip {{ 'active' if not categoria_selecionada else '' }}" href="{{ url_for('index', q=termo or None) }}">Todos os livros</a>
+    {% for cat in categorias %}
+      <a class="filter-chip {{ 'active' if categoria_selecionada == cat.id else '' }}" href="{{ url_for('index', categoria=cat.id, q=termo or None) }}">{{ cat.nome }}</a>
+    {% endfor %}
+  </div>
+  {% if livros %}
+  <div class="book-grid">
+    {% for livro in livros %}
+    <article class="book-card">
+      <a class="cover cover-{{ loop.index0 % 5 }}" href="{{ url_for('detalhe_livro', livro_id=livro.id) }}"><span class="cover-label">ACERVO IF</span><strong>{{ livro.titulo }}</strong><small>{{ livro.autor.nome }}</small><span class="cover-seal">✳</span></a>
+      <div class="book-info"><span class="category">{{ livro.categoria.nome }}</span><h3><a href="{{ url_for('detalhe_livro', livro_id=livro.id) }}">{{ livro.titulo }}</a></h3><p>{{ livro.autor.nome }}</p><div class="book-bottom"><span class="{{ 'available' if livro.disponiveis else 'unavailable' }}">{{ 'Disponível' if livro.disponiveis else 'Indisponível' }}</span><a href="{{ url_for('detalhe_livro', livro_id=livro.id) }}">Ver livro ↗</a></div></div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty-state"><div>⌕</div><h3>Nenhum livro encontrado</h3><p>Tente outra pesquisa ou selecione uma categoria diferente.</p><a class="button secondary" href="{{ url_for('index') }}">Limpar pesquisa</a></div>{% endif %}
+</section>
+{% endblock %}
